@@ -58,6 +58,7 @@ def create_array():
 
         for i in range(rows):
             row = []
+
             for j in range(cols):
                 while True:
                     try:
@@ -100,8 +101,67 @@ def show_array():
     print("========================")
 
 
+# Функция 7: главная и побочная диагонали
+def show_diagonals():
+    if not array:
+        print("Сначала создайте массив!")
+        return
+
+    if rows != cols:
+        print("Для вывода диагоналей нужен квадратный массив!")
+        return
+
+    main_diagonal = []
+    secondary_diagonal = []
+
+    for i in range(rows):
+        main_diagonal.append(array[i][i])
+        secondary_diagonal.append(array[i][cols - 1 - i])
+
+    print("Главная диагональ:", *main_diagonal)
+    print("Побочная диагональ:", *secondary_diagonal)
+
+
+# Функция 9: сумма элементов выше главной диагонали
+def sum_above_diagonal():
+    if not array:
+        print("Сначала создайте массив!")
+        return
+
+    total = 0
+
+    for i in range(rows):
+        for j in range(cols):
+            if j > i:
+                total += array[i][j]
+
+    print("Сумма элементов выше главной диагонали:", total)
+
+
 def execute_functions():
-    print("Функции будут добавлены на следующих этапах.")
+    if not array:
+        print("Сначала создайте массив!")
+        return
+
+    while True:
+        print("\n====== ФУНКЦИИ ======")
+        print("7. Главная и побочная диагонали")
+        print("9. Сумма выше главной диагонали")
+        print("0. Назад")
+
+        choice = input("Выберите функцию: ")
+
+        if choice == "7":
+            show_diagonals()
+
+        elif choice == "9":
+            sum_above_diagonal()
+
+        elif choice == "0":
+            break
+
+        else:
+            print("Неверный пункт меню.")
 
 
 def main():
