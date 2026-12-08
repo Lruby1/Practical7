@@ -1,7 +1,6 @@
 
 import random
 
-
 # Размеры и данные массива
 rows = 0
 cols = 0
@@ -29,6 +28,7 @@ def input_size():
             print("Размеры должны быть положительными!")
             rows = 0
             cols = 0
+            array = []
             return
 
         array = []
@@ -38,6 +38,7 @@ def input_size():
         print("Ошибка! Введите целые числа.")
         rows = 0
         cols = 0
+        array = []
 
 
 def create_array():
@@ -138,6 +139,45 @@ def sum_above_diagonal():
     print("Сумма элементов выше главной диагонали:", total)
 
 
+# Функция 26: минимум среди максимальных элементов строк
+def find_min_of_row_maxima():
+    if not array:
+        print("Сначала создайте массив!")
+        return
+
+    row_maxima = [max(row) for row in array]
+    minimum = min(row_maxima)
+
+    print("Максимальные элементы строк:", *row_maxima)
+    print("Минимум среди них:", minimum)
+
+    print("Координаты элемента:")
+
+    for i in range(rows):
+        for j in range(cols):
+            if array[i][j] == minimum and array[i][j] == max(array[i]):
+                print(f"Строка: {i}, столбец: {j}")
+
+
+# Функция 29: замена элементов, меньших суммы первой строки
+def replace_elements():
+    if not array:
+        print("Сначала создайте массив!")
+        return
+
+    first_row_sum = sum(array[0])
+
+    print("Сумма элементов первой строки:", first_row_sum)
+
+    for i in range(rows):
+        for j in range(cols):
+            if array[i][j] < first_row_sum:
+                array[i][j] = first_row_sum
+
+    print("Элементы заменены!")
+    show_array()
+
+
 def execute_functions():
     if not array:
         print("Сначала создайте массив!")
@@ -147,6 +187,8 @@ def execute_functions():
         print("\n====== ФУНКЦИИ ======")
         print("7. Главная и побочная диагонали")
         print("9. Сумма выше главной диагонали")
+        print("26. Минимум среди максимумов строк")
+        print("29. Замена элементов, меньших суммы первой строки")
         print("0. Назад")
 
         choice = input("Выберите функцию: ")
@@ -156,6 +198,12 @@ def execute_functions():
 
         elif choice == "9":
             sum_above_diagonal()
+
+        elif choice == "26":
+            find_min_of_row_maxima()
+
+        elif choice == "29":
+            replace_elements()
 
         elif choice == "0":
             break
