@@ -178,6 +178,27 @@ def replace_elements():
     show_array()
 
 
+# Функция 31: сумма положительных элементов
+# в строках, не содержащих нулей
+def sum_positive_without_zeros():
+    if not array:
+        print("Сначала создайте массив!")
+        return
+
+    total = 0
+
+    for row in array:
+        if 0 not in row:
+            for element in row:
+                if element > 0:
+                    total += element
+
+    print(
+        "Сумма положительных элементов в строках без нулей:",
+        total
+    )
+
+
 def execute_functions():
     if not array:
         print("Сначала создайте массив!")
@@ -189,6 +210,7 @@ def execute_functions():
         print("9. Сумма выше главной диагонали")
         print("26. Минимум среди максимумов строк")
         print("29. Замена элементов, меньших суммы первой строки")
+        print("31. Сумма положительных элементов в строках без нулей")
         print("0. Назад")
 
         choice = input("Выберите функцию: ")
@@ -204,6 +226,9 @@ def execute_functions():
 
         elif choice == "29":
             replace_elements()
+
+        elif choice == "31":
+            sum_positive_without_zeros()
 
         elif choice == "0":
             break
