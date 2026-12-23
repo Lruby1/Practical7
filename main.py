@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import csv
 import random
 
 Matrix = list[list[int]]
@@ -70,6 +71,13 @@ def sum_positive_without_zeros(matrix: Matrix) -> int:
     return total
 
 
+def save_matrix_to_csv(matrix: Matrix, path: str) -> None:
+    """Сохраняет матрицу в CSV-файл (разделитель — запятая)."""
+    with open(path, "w", encoding="utf-8", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerows(matrix)
+
+
 class MatrixApp:
     """Консольное приложение для работы с двумерным массивом."""
 
@@ -90,7 +98,8 @@ class MatrixApp:
         print("2. Создание массива")
         print("3. Просмотр массива")
         print("4. Выполнение функций")
-        print("5. Выход")
+        print("5. Сохранение массива в CSV-файл")
+        print("6. Выход")
         print("==========================")
 
     def input_size(self) -> None:
@@ -162,6 +171,25 @@ class MatrixApp:
         for row in self.array:
             print(*row)
         print("========================")
+
+    # Сохранение массива в CSV-файл
+    def save_array(self) -> None:
+        if not self.array:
+            print("Массив еще не создан!")
+            return
+
+        path = input("Введите имя файла для сохранения: ").strip()
+        if not path:
+            print("Имя файла не может быть пустым!")
+            return
+
+        try:
+            save_matrix_to_csv(self.array, path)
+        except OSError as error:
+            print(f"Не удалось сохранить файл: {error}")
+            return
+
+        print(f"Массив сохранён в файл: {path}")
 
     # Функция 7: главная и побочная диагонали
     def show_diagonals(self) -> None:
@@ -270,10 +298,12 @@ class MatrixApp:
             elif choice == "4":
                 self.execute_functions()
             elif choice == "5":
+                self.save_array()
+            elif choice == "6":
                 print("Программа завершена.")
                 break
             else:
-                print("Ошибка! Выберите пункт от 1 до 5.")
+                print("Ошибка! Выберите пункт от 1 до 6.")
 
 
 def main() -> None:
