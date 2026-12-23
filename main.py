@@ -34,21 +34,19 @@ def get_row_maxima(matrix: Matrix) -> list[int]:
 
 def find_min_of_row_maxima(
     matrix: Matrix,
-) -> tuple[int, list[int], list[tuple[int, int]]]:
+) -> tuple[int, list[int], tuple[int, int]]:
     """Находит минимум среди максимальных элементов строк.
 
-    Возвращает минимум, список максимумов строк и координаты всех
-    элементов, равных этому минимуму и являющихся максимумом своей строки.
+    Возвращает минимум, список максимумов строк и координаты первого
+    элемента, равного этому минимуму и являющегося максимумом своей строки.
     """
     row_maxima = get_row_maxima(matrix)
     minimum = min(row_maxima)
-    coordinates = [
-        (i, j)
-        for i, row in enumerate(matrix)
-        for j, value in enumerate(row)
-        if value == minimum and value == row_maxima[i]
-    ]
-    return minimum, row_maxima, coordinates
+    for i, row in enumerate(matrix):
+        for j, value in enumerate(row):
+            if value == minimum and value == row_maxima[i]:
+                return minimum, row_maxima, (i, j)
+    raise ValueError("Матрица не должна быть пустой")
 
 
 def replace_below_first_row_sum(matrix: Matrix) -> Matrix:
@@ -139,7 +137,7 @@ class MatrixApp:
         print("2. Заполнить автоматически")
         print("3. Назад")
 
-        choice = input("Выберите способ создания: ")
+        choice = input("Выберите способ создания: ").strip()
 
         if choice == "1":
             self.array = self._read_array_manually()
@@ -194,14 +192,15 @@ class MatrixApp:
             print("Сначала создайте массив!")
             return
 
-        minimum, row_maxima, coordinates = find_min_of_row_maxima(self.array)
+        minimum, row_maxima, (row_index, column_index) = (
+            find_min_of_row_maxima(self.array)
+        )
 
         print("Максимальные элементы строк:", *row_maxima)
         print("Минимум среди них:", minimum)
 
         print("Координаты элемента:")
-        for i, j in coordinates:
-            print(f"Строка: {i}, столбец: {j}")
+        print(f"Строка: {row_index}, столбец: {column_index}")
 
     # Функция 29: замена элементов, меньших суммы первой строки
     def replace_elements(self) -> None:
@@ -240,7 +239,7 @@ class MatrixApp:
             print("31. Сумма положительных элементов в строках без нулей")
             print("0. Назад")
 
-            choice = input("Выберите функцию: ")
+            choice = input("Выберите функцию: ").strip()
 
             if choice == "7":
                 self.show_diagonals()
@@ -260,7 +259,7 @@ class MatrixApp:
     def run(self) -> None:
         while True:
             self.show_menu()
-            choice = input("Выберите пункт меню: ")
+            choice = input("Выберите пункт меню: ").strip()
 
             if choice == "1":
                 self.input_size()
